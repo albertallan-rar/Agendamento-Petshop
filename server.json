@@ -1,0 +1,22 @@
+{
+  "clients": [
+    {
+      "id": "1770439003913",
+      "name": "Joao",
+      "pet": "Batata",
+      "phone": "35920001672",
+      "service": "banho e tosa",
+      "date": "2026-02-07",
+      "time": "15:00"
+    },
+    {
+      "id": "1770439913364",
+      "name": "Priscila",
+      "pet": "Pinduca",
+      "phone": "35972000152",
+      "service": "Lavar e passar no veterinário Ruan",
+      "date": "2026-02-07",
+      "time": "12:00"
+    }
+  ]
+}

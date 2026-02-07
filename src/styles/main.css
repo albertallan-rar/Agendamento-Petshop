@@ -1,0 +1,534 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --content-primary: #ffffff;
+  --content-secondary: #98959d;
+  --content-tertiary: #666666;
+  --content-quaternary: #9282fa;
+  --background-primary: #14151d;
+  --background-secondary: #1e1e1e;
+  --background-tertiary: #23242c;
+  --background-brand: #9282fa;
+  --background-highlight: #bdb4fa;
+  --border-primary: #3e3c41;
+  --border-secondary: #86818c;
+  --border-brand: #9282fa;
+  --border-divisor: #353339;
+
+  --accent-blue: #027df0;
+  --accent-blue-light: #16487a;
+  --accent-yellow: #f0dc02;
+  --accent-yellow-light: #756e1b;
+  --accent-orange: #f09102;
+  --accent-orange-light: #75501b;
+
+  --font-inter: "Inter", sans-serif;
+  --font-inter-tight: "Inter Tight", sans-serif;
+
+  --title: 700 24px/32px var(--font-inter-tight);
+
+  --paragraph-medium: 500 14px/24px var(--font-inter);
+  --paragraph-small: 500 12px/16px var(--font-inter);
+  --label-large: 700 16px/24px var(--font-inter);
+  --label-medium: 700 14px/24px var(--font-inter);
+  --label-small: 700 12px/16px var(--font-inter);
+  --link: 500 12px/16px var(--font-inter);
+}
+
+/* Layout */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--background-primary);
+}
+
+/* Let's do Mobile First or Desktop First? Given the complexity, let's write general then media queries. */
+
+/* Basic Reset fixes */
+a,
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Sidebar Styles */
+.sidebar {
+  /* Sidebar container is effectively just a semantic wrapper for the absolute logo now,
+     or handles the desktop layout if we want a gutter.
+     Given "logo absolute related to project", we'll treat sidebar as 0-width visual anchor. */
+  width: 0;
+  flex-shrink: 0;
+}
+
+@media (min-width: 1024px) {
+  .sidebar {
+    /* If the designer wants a real sidebar spacing on desktop, we can add it here.
+       But if strict absolute logo is requested, maybe no flow width?
+       Let's assume the "sidebar" area in the design is just empty space or margin.
+       We'll keep it 0 or small for now, relying on main-content margins. */
+    display: block;
+    width: 0;
+  }
+}
+
+.logo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20; /* Ensure on top */
+
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--content-quaternary);
+  font: var(--title);
+  font-size: 1.25rem;
+  background: #2e2c30;
+  padding: 1rem 1.5rem;
+  justify-content: center;
+  border-bottom-right-radius: 12px;
+}
+
+.logo span {
+  font-family: var(--font-inter-tight);
+  font-weight: 700;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 736px; /* Constrain width to create the centered card look */
+  margin-inline: auto; /* Center the content */
+  padding-bottom: 5rem; /* Space for fixed button on mobile */
+  padding-top: 5rem; /* Space for the absolute logo top */
+}
+
+@media (min-width: 1024px) {
+  .main-content {
+    padding-top: 3rem; /* Can be less if logo is to the side? layout dependent */
+    padding-bottom: 2rem;
+  }
+}
+
+/* Header */
+.page-header {
+  margin-bottom: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .page-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+}
+
+.header-text h1 {
+  font: var(--title);
+  color: var(--content-primary);
+  margin-bottom: 0.5rem;
+}
+
+.header-text p {
+  font: var(--paragraph-medium);
+  color: var(--content-secondary);
+}
+
+/* Date Selector */
+.date-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px;
+  background-color: var(--background-tertiary);
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  color: var(--content-secondary);
+  width: fit-content;
+  transition: border-color 0.2s;
+}
+
+.date-selector:focus-within {
+  border-color: var(--border-brand);
+}
+
+.date-selector #schedule-date {
+  background: transparent;
+  border: none;
+  padding: 10px 0;
+  color: var(--content-secondary);
+  font: var(--label-large);
+  outline: none;
+  cursor: pointer;
+}
+
+.date-selector .calendar-icon {
+  display: flex;
+  align-items: center;
+  color: var(--content-quaternary);
+}
+
+/* Schedule Container */
+.schedule-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Period Group */
+.period-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding: 0 0.5rem;
+}
+
+.period-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.period-label h2 {
+  font: var(--label-large);
+  color: var(--content-primary);
+}
+
+.period-time {
+  font: var(--label-small);
+  color: var(--content-secondary);
+}
+
+/* Appointments List */
+.appointments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px; /* Gap for separator effect if using bg color on container, but let's use borders */
+}
+
+.appointment-card {
+  display: grid;
+  grid-template-areas:
+    "time service"
+    "client client"
+    "action action";
+  gap: 0.5rem;
+  padding: 1rem;
+  background-color: var(--background-tertiary);
+  border-radius: 8px; /* If independent cards */
+  margin-bottom: 0.75rem;
+  align-items: center;
+}
+
+/* Desktop row layout for card */
+@media (min-width: 768px) {
+  .appointment-card {
+    grid-template-areas: "time client service action";
+    grid-template-columns: 80px 2fr 1.5fr auto;
+    padding: 1rem 1.5rem;
+    gap: 1rem;
+    margin-bottom: 1px; /* border separator style */
+    border-radius: 0;
+    background-color: var(--background-secondary); /* subtle row bg */
+  }
+
+  .appointments-list {
+    background-color: var(--border-divisor); /* Creates line between rows */
+    gap: 1px;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+}
+
+.time {
+  grid-area: time;
+  font: var(--label-medium);
+  color: var(--content-primary);
+}
+
+.client-info {
+  grid-area: client;
+  font: var(--paragraph-medium);
+  color: var(--content-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.pet-name {
+  color: var(--content-primary);
+}
+
+.service {
+  grid-area: service;
+  font: var(--paragraph-medium);
+  color: var(--content-primary);
+}
+
+.remove-btn {
+  grid-area: action;
+  justify-self: start;
+  font: var(--link);
+  color: var(--content-tertiary);
+  transition: color 0.2s;
+}
+
+.remove-btn:hover {
+  color: var(--content-secondary);
+}
+
+@media (min-width: 768px) {
+  .remove-btn {
+    justify-self: end;
+  }
+}
+
+/* Floating / Fixed Button */
+.new-schedule-btn {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  right: 1.5rem;
+  background-color: var(--background-brand);
+  color: #ffffff; /* Explicit white/black based on brand color contrast. Assuming white. */
+  /* Brand highlight text color is good */
+  color: var(
+    --background-primary
+  ); /* High contrast on purple? No, white usually on purple. */
+  color: #ffffff;
+  font: var(--label-large);
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  z-index: 10;
+  text-align: center;
+}
+
+@media (min-width: 1024px) {
+  .new-schedule-btn {
+    position: static; /* In flow or corner */
+    /* Prompt screenshot for Desktop shows it somewhere? 
+           Actually, usually deskop has it bottom right floating or inline. 
+           Let's inspect the screenshot descriptions again.
+           "The mobile screenshot ... button is fixed at the bottom."
+           "The desktop ... bottom right of the content area?"
+        */
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    left: auto;
+    width: auto;
+    padding: 0.75rem 1.5rem;
+  }
+}
+
+/* Icons sizing adjustments */
+.period-label img {
+  width: 20px;
+  height: 20px;
+  /* CSS filter to colorize SVGs if they are black/white? 
+       The SVGs might have their own colors. If not, use filter.
+    */
+}
+
+.logo img {
+  width: 28px;
+  height: 28px;
+}
+
+.date-selector img {
+  width: 18px;
+  height: 18px;
+  filter: invert(61%) sepia(11%) saturate(279%) hue-rotate(212deg)
+    brightness(88%) contrast(92%); /* Approximating content-secondary/purple */
+  /* Actually simpler to just rely on SVG colors or use mask if needed. 
+       Let's assume SVGs are colored or neutral. 
+       If SVGs are black, we might need invert for dark mode.
+    */
+}
+
+/* MODAL */
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: var(--background-secondary);
+  margin: 2% auto;
+  padding: 40px;
+  border-radius: 8px;
+  width: 80%;
+  max-width: 500px;
+
+  h2 {
+    font: var(--title);
+    color: var(--content-primary);
+  }
+
+  p {
+    font: var(--paragraph-medium);
+    color: var(--content-secondary);
+  }
+}
+
+.close-modal {
+  float: right;
+  cursor: pointer;
+}
+
+.modal-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 26px;
+
+  label {
+    font: var(--label-medium);
+    color: var(--content-primary);
+  }
+
+  #description {
+    border: 1px solid var(--border-primary);
+    background-color: var(--background-tertiary);
+    padding: 5px 12px;
+    border-radius: 8px;
+    width: 100%;
+    color: var(--content-secondary);
+    font: var(--label-large);
+
+    &:focus {
+      outline: 0;
+    }
+  }
+
+  .input-container {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    border: 1px solid var(--border-primary);
+    background-color: var(--background-tertiary);
+    padding: 5px 12px;
+    border-radius: 8px;
+
+    img {
+      width: 20px;
+      height: 20px;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 4px;
+      background: transparent;
+      border: none;
+      width: 100%;
+      color: var(--content-secondary);
+      font: var(--label-large);
+
+      &:focus {
+        box-shadow: 0 0 0 0;
+        border: 0 none;
+        outline: 0;
+      }
+    }
+  }
+  .date-container {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    border-radius: 8px;
+
+    div {
+      display: flex;
+      gap: 10px;
+      align-items: start;
+      flex-direction: column;
+
+      border-radius: 8px;
+      width: 100%;
+
+      select {
+        padding: 10px;
+        border-radius: 4px;
+        background: transparent;
+        border: none;
+        width: 100%;
+        color: var(--content-secondary);
+        font: var(--label-large);
+        border: 1px solid var(--border-primary);
+        background-color: var(--background-tertiary);
+
+        &:focus {
+          outline: 0;
+        }
+      }
+
+      input {
+        padding: 10px;
+        border-radius: 4px;
+        background: transparent;
+        border: none;
+        width: 100%;
+        color: var(--content-secondary);
+        font: var(--label-large);
+        border: 1px solid var(--border-primary);
+        background-color: var(--background-tertiary);
+
+        &:focus {
+          box-shadow: 0 0 0 0;
+          border: 0 none;
+          outline: 0;
+        }
+      }
+    }
+  }
+  .submit-container {
+    display: flex;
+    justify-content: end;
+    align-items: end;
+    margin-top: 28px;
+
+    button {
+      padding: 12px 24px;
+      border-radius: 4px;
+      border: none;
+      width: auto;
+      background-color: var(--background-brand);
+      color: #050505;
+      cursor: pointer;
+      font: var(--label-large);
+      text-transform: uppercase;
+    }
+
+    button:hover {
+      color: var(--content-primary);
+      background-color: #7662f7;
+    }
+  }
+}

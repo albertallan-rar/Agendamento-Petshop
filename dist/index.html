@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agendamento de Petshop</title>
+  <link rel="icon" href="Dog-Duotone--Streamline-Phosphor.svg"><script defer src="main.js"></script></head>
+  <body>
+    <div class="app-layout">
+      <!-- Sidebar / Logo Area -->
+      <aside class="sidebar">
+        <div class="logo">
+          <img
+            src="./src/assets/Dog-Duotone--Streamline-Phosphor.svg"
+            alt="Mundo Pet Logo"
+          />
+          <span>MUNDO PET</span>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="main-content">
+        <!-- Page Header -->
+        <header class="page-header">
+          <div class="header-text">
+            <h1>Sua agenda</h1>
+            <p>
+              Aqui você pode ver todos os clientes e serviços agendados para
+              hoje.
+            </p>
+          </div>
+
+          <div class="date-selector">
+            <div class="calendar-icon">
+              <img
+                src="./src/assets/Calendar-Minimalistic--Streamline-Solar.svg"
+                alt="Calendar"
+              />
+            </div>
+            <input
+              type="date"
+              id="schedule-date"
+              name="schedule-date"
+              required
+            />
+          </div>
+        </header>
+
+        <!-- Schedule Sections -->
+        <div class="schedule-container">
+          <!-- Morning Section -->
+          <section class="period-group">
+            <div class="period-header">
+              <div class="period-label">
+                <img
+                  src="./src/assets/Sun-Fog--Streamline-Solar.svg"
+                  alt="Manhã"
+                />
+                <h2>Manhã</h2>
+              </div>
+              <span class="period-time">09h-12h</span>
+            </div>
+
+            <div class="appointments-list">
+              <div class="appointment-card">
+                <span class="time">09:00</span>
+                <div class="client-info">
+                  <strong class="pet-name">Thor</strong>
+                  <span class="owner-name">/ Fernanda Costa</span>
+                </div>
+                <span class="service">Vacinação</span>
+                <button class="remove-btn">Remover agendamento</button>
+              </div>
+            </div>
+            <div class="period-separator"></div>
+          </section>
+
+          <!-- Afternoon Section -->
+          <section class="period-group">
+            <div class="period-header">
+              <div class="period-label">
+                <img
+                  src="./src/assets/Cloud-Sun-4--Streamline-Solar.svg"
+                  alt="Tarde"
+                />
+                <h2>Tarde</h2>
+              </div>
+              <span class="period-time">13h-18h</span>
+            </div>
+
+            <div class="appointments-list">
+              <div class="appointment-card">
+                <span class="time">13:00</span>
+                <div class="client-info">
+                  <strong class="pet-name">Mel</strong>
+                  <span class="owner-name">/ João Souza</span>
+                </div>
+                <span class="service">Corte de Unhas</span>
+                <button class="remove-btn">Remover agendamento</button>
+              </div>
+
+              <div class="appointment-card">
+                <span class="time">14:00</span>
+                <div class="client-info">
+                  <strong class="pet-name">Bella</strong>
+                  <span class="owner-name">/ Pedro Martins</span>
+                </div>
+                <span class="service">Aplicação de Anti-pulgas</span>
+                <button class="remove-btn">Remover agendamento</button>
+              </div>
+
+              <div class="appointment-card">
+                <span class="time">15:00</span>
+                <div class="client-info">
+                  <strong class="pet-name">Simba</strong>
+                  <span class="owner-name">/ Juliana Rocha</span>
+                </div>
+                <span class="service">Tosa Higiênica</span>
+                <button class="remove-btn">Remover agendamento</button>
+              </div>
+            </div>
+            <div class="period-separator"></div>
+          </section>
+
+          <!-- Night Section -->
+          <section class="period-group">
+            <div class="period-header">
+              <div class="period-label">
+                <img
+                  src="./src/assets/Moon-Stars--Streamline-Solar.svg"
+                  alt="Noite"
+                />
+                <h2>Noite</h2>
+              </div>
+              <span class="period-time">19h-21h</span>
+            </div>
+
+            <div class="appointments-list">
+              <div class="appointment-card">
+                <span class="time">20:00</span>
+                <div class="client-info">
+                  <strong class="pet-name">Max</strong>
+                  <span class="owner-name">/ Camila Santos</span>
+                </div>
+                <span class="service">Limpeza de Dentes</span>
+                <button class="remove-btn">Remover agendamento</button>
+              </div>
+            </div>
+            <div class="period-separator"></div>
+          </section>
+        </div>
+      </main>
+      <button class="new-schedule-btn" id="open-modal">NOVO AGENDAMENTO</button>
+
+      <div class="modal">
+        <div class="modal-content">
+          <span class="close-modal" id="close-modal">&times;</span>
+          <h2>Agende um atendimento</h2>
+          <p>Preencha os dados do cliente para realizar o agendamento:</p>
+          <form>
+            <label for="pet-name">Nome do Tutor:</label>
+            <div class="input-container">
+              <img src="./src/assets/User--Streamline-Solar.svg" alt="" />
+              <input
+                type="text"
+                id="pet-name"
+                name="pet-name"
+                placeholder="Nome do Tutor"
+                required
+              />
+            </div>
+
+            <label for="owner-name">Nome do Pet:</label>
+            <div class="input-container">
+              <img src="./src/assets/Pet-Paw--Streamline-Core.svg" alt="" />
+              <input
+                type="text"
+                id="owner-name"
+                name="owner-name"
+                placeholder="Nome do Pet"
+                required
+              />
+            </div>
+
+            <label for="phone">Telefone:</label>
+            <div class="input-container">
+              <img src="./src/assets/Phone--Streamline-Solar.svg" alt="" />
+              <input
+                type="text"
+                id="phone"
+                name="phone"
+                placeholder="(00) 00000-0000"
+                required
+              />
+            </div>
+            <label for="description">Descrição do serviço:</label>
+
+            <textarea
+              id="description"
+              name="description"
+              required
+              rows="4"
+              cols="50"
+              placeholder="Descrição do serviço"
+            ></textarea>
+
+            <div class="date-container">
+              <div>
+                <label for="date">Data:</label>
+                <input type="date" id="date" name="date" required />
+              </div>
+
+              <div>
+                <label for="time">Hora:</label>
+                <select name="time" id="time">
+                  <option value="" disabled selected>Selecione a hora</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="submit-container">
+              <button type="submit">Agendar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
